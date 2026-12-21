@@ -173,7 +173,7 @@ export function StartSeite() {
               to="/notizen"
               className="inline-flex min-h-11 items-center rounded-control border border-hero-button-border px-[18px] text-[15px] font-medium text-white no-underline hover:bg-white/10 focus-visible:outline-white"
             >
-              Beispiel ansehen
+              Notizen-Beispiel ansehen
             </Link>
           </div>
         </div>

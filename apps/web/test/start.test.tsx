@@ -147,7 +147,7 @@ describe('Startseite (Demo-Modus)', () => {
     renderApp('/');
     expect(screen.queryByRole('link', { name: /Dokumentation/ })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Checkliste ansehen/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Beispiel ansehen' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Notizen-Beispiel ansehen' })).toHaveAttribute(
       'href',
       '/notizen',
     );
