@@ -216,7 +216,7 @@ export function StartSeite() {
           alt={BEISPIEL_PROJEKT.bildText}
           width={800}
           height={500}
-          loading="lazy"
+          decoding="async"
           className="h-auto w-full max-w-[440px] flex-[1_1_300px] rounded-tile border border-brand-tint-border shadow-sm"
         />
       </section>

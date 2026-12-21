@@ -128,11 +128,13 @@ describe('Startseite (Demo-Modus)', () => {
       expect(link).toHaveAttribute('rel', 'noreferrer');
     }
     expect(demo).toHaveAccessibleName('Live-Demo ansehen (öffnet in einem neuen Tab)');
-    expect(
-      within(kasten).getByRole('img', {
-        name: /Mandatseingang: eine Anfrage mit markiertem Zitat/,
-      }),
-    ).toBeInTheDocument();
+    const bild = within(kasten).getByRole('img', {
+      name: /Mandatseingang: eine Anfrage mit markiertem Zitat/,
+    });
+    // Feste Maße gegen Layout-Sprünge; im ersten Bildschirm nicht verzögert laden.
+    expect(bild).toHaveAttribute('width', '800');
+    expect(bild).toHaveAttribute('height', '500');
+    expect(bild).not.toHaveAttribute('loading', 'lazy');
     // Gleich unter dem Hero, vor den Bausteinen: sichtbar ohne Scrollen.
     const bausteine = screen.getByRole('region', { name: /Schon eingebaut/ });
     expect(
