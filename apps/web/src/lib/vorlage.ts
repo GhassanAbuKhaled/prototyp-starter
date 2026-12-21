@@ -21,6 +21,8 @@ export const BEISPIEL_PROJEKT = {
   name: 'Mandatseingang',
   beschreibung:
     'Posteingang einer fiktiven Kanzlei: Eine KI sortiert Anfragen vor, der Code prüft jede Antwort, ein Mensch entscheidet.',
+  bildText:
+    'Mandatseingang: eine Anfrage mit markiertem Zitat, KI-Vorschlag mit bestandenen Prüfungen, Entscheidung und gefundenen Quellen',
   demo: 'https://ghassanabukhaled.github.io/mandatseingang/',
   code: 'https://github.com/GhassanAbuKhaled/mandatseingang',
 } as const;

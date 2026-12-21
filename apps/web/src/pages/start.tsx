@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router';
+import beispielBild from '../assets/mandatseingang-anfrage.jpg';
 import { repoUrl } from '../env.ts';
 import { CI_PRUEFUNGEN } from '../lib/ci.ts';
 import { repoLinks } from '../lib/repo-links.ts';
@@ -183,6 +184,43 @@ export function StartSeite() {
         />
       </section>
 
+      <section
+        aria-labelledby="beispielprojekt"
+        className="flex flex-wrap items-center gap-x-8 gap-y-5 rounded-card border border-brand-tint-border bg-brand-tint p-6"
+      >
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col items-start gap-2.5">
+          <span className="rounded-full border border-brand-tint-border bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand">
+            Beispielprojekt
+          </span>
+          <h2 id="beispielprojekt" className="m-0 text-2xl font-heading">
+            Aus dieser Vorlage gebaut: {BEISPIEL_PROJEKT.name}
+          </h2>
+          <p className="m-0 text-[15px] leading-normal text-muted-2">
+            {BEISPIEL_PROJEKT.beschreibung}
+          </p>
+          <div className="mt-1 flex flex-wrap gap-2.5">
+            <Button asChild>
+              <a href={BEISPIEL_PROJEKT.demo} target="_blank" rel="noreferrer">
+                Live-Demo ansehen <span className="sr-only">(öffnet in einem neuen Tab)</span>
+              </a>
+            </Button>
+            <Button asChild variant="secondary">
+              <a href={BEISPIEL_PROJEKT.code} target="_blank" rel="noreferrer">
+                Code auf GitHub <span className="sr-only">(öffnet in einem neuen Tab)</span>
+              </a>
+            </Button>
+          </div>
+        </div>
+        <img
+          src={beispielBild}
+          alt={BEISPIEL_PROJEKT.bildText}
+          width={800}
+          height={500}
+          loading="lazy"
+          className="h-auto w-full max-w-[440px] flex-[1_1_300px] rounded-tile border border-brand-tint-border shadow-sm"
+        />
+      </section>
+
       <section aria-labelledby="bausteine" className="flex flex-col gap-3.5">
         <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5">
           <h2 id="bausteine" className="m-0 text-[22px] font-heading tracking-[-0.01em]">
@@ -288,30 +326,6 @@ export function StartSeite() {
 
         <NotizenBeispiel />
       </div>
-
-      <section
-        aria-labelledby="beispielprojekt"
-        className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-card border border-border bg-surface px-6 py-5"
-      >
-        <div className="flex flex-[1_1_480px] flex-col gap-1">
-          <h2 id="beispielprojekt" className="m-0 text-[17px] font-heading">
-            Aus dieser Vorlage gebaut: {BEISPIEL_PROJEKT.name}
-          </h2>
-          <p className="m-0 text-sm leading-normal text-muted-2">{BEISPIEL_PROJEKT.beschreibung}</p>
-        </div>
-        <div className="flex flex-wrap gap-2.5">
-          <Button asChild>
-            <a href={BEISPIEL_PROJEKT.demo} target="_blank" rel="noreferrer">
-              Live-Demo ansehen <span className="sr-only">(öffnet in einem neuen Tab)</span>
-            </a>
-          </Button>
-          <Button asChild variant="secondary">
-            <a href={BEISPIEL_PROJEKT.code} target="_blank" rel="noreferrer">
-              Code auf GitHub <span className="sr-only">(öffnet in einem neuen Tab)</span>
-            </a>
-          </Button>
-        </div>
-      </section>
 
       <section
         aria-labelledby="produktion"

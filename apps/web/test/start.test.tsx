@@ -128,6 +128,16 @@ describe('Startseite (Demo-Modus)', () => {
       expect(link).toHaveAttribute('rel', 'noreferrer');
     }
     expect(demo).toHaveAccessibleName('Live-Demo ansehen (öffnet in einem neuen Tab)');
+    expect(
+      within(kasten).getByRole('img', {
+        name: /Mandatseingang: eine Anfrage mit markiertem Zitat/,
+      }),
+    ).toBeInTheDocument();
+    // Gleich unter dem Hero, vor den Bausteinen: sichtbar ohne Scrollen.
+    const bausteine = screen.getByRole('region', { name: /Schon eingebaut/ });
+    expect(
+      kasten.compareDocumentPosition(bausteine) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(code).toHaveAccessibleName('Code auf GitHub (öffnet in einem neuen Tab)');
   });
 
