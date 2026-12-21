@@ -12,3 +12,15 @@ export const neuesProjektUrl = (repo: string = VORLAGE_REPO) =>
 /** Derselbe Weg im Terminal mit der GitHub CLI. */
 export const neuesProjektBefehl = (repo: string = VORLAGE_REPO) =>
   `gh repo create mein-projekt --private --template ${repo} --clone`;
+
+/**
+ * Ein echtes Projekt aus dieser Vorlage, verlinkt auf der Startseite. Wer die Vorlage für eigene
+ * Projekte übernimmt, kann den Kasten entfernen oder hier ein eigenes Projekt eintragen.
+ */
+export const BEISPIEL_PROJEKT = {
+  name: 'Mandatseingang',
+  beschreibung:
+    'Posteingang einer fiktiven Kanzlei: Eine KI sortiert Anfragen vor, der Code prüft jede Antwort, ein Mensch entscheidet.',
+  demo: 'https://ghassanabukhaled.github.io/mandatseingang/',
+  code: 'https://github.com/GhassanAbuKhaled/mandatseingang',
+} as const;

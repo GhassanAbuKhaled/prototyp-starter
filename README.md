@@ -2,6 +2,8 @@
 
 Vorlage für KI-gestützte Prototypen – mit Login, Rollen, Datenvertrag, KI-Bausteinen und CI. Sie klicken „Use this template“, führen einen Befehl aus und haben eine laufende Web-App mit API, Datenbank, Beispiel-Feature und Tests. Die Regeln für KI-Codierwerkzeuge stehen in [AGENTS.md](AGENTS.md). Ein Prototyp ist noch kein Produkt: Was vor dem Livegang fehlt, nennt die [Checkliste](docs/prototyp-zu-produktion.md).
 
+**Live-Demo:** [ghassanabukhaled.github.io/prototyp-starter](https://ghassanabukhaled.github.io/prototyp-starter/) (ohne Anmeldung und Backend, alle Daten bleiben im Browser). **Aus dieser Vorlage gebaut:** [Mandatseingang](https://github.com/GhassanAbuKhaled/mandatseingang), der Posteingang einer fiktiven Kanzlei mit geprüfter KI-Triage ([Live-Demo](https://ghassanabukhaled.github.io/mandatseingang/)).
+
 ## Voraussetzungen
 
 - Node 24.2 oder neuer (`.nvmrc`)

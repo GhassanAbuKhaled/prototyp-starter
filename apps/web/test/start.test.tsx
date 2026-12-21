@@ -113,6 +113,23 @@ describe('Startseite (Demo-Modus)', () => {
     );
   });
 
+  it('verlinkt ein echtes Projekt aus der Vorlage: Live-Demo und Code, je in einem neuen Tab', () => {
+    renderApp('/');
+    const kasten = screen.getByRole('region', {
+      name: 'Aus dieser Vorlage gebaut: Mandatseingang',
+    });
+    expect(kasten).toHaveTextContent('Posteingang einer fiktiven Kanzlei');
+    const demo = within(kasten).getByRole('link', { name: /Live-Demo ansehen/ });
+    const code = within(kasten).getByRole('link', { name: /Code auf GitHub/ });
+    expect(demo).toHaveAttribute('href', 'https://ghassanabukhaled.github.io/mandatseingang/');
+    expect(code).toHaveAttribute('href', 'https://github.com/GhassanAbuKhaled/mandatseingang');
+    for (const link of [demo, code]) {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noreferrer');
+    }
+    expect(demo).toHaveAccessibleName('Live-Demo ansehen (öffnet in einem neuen Tab)');
+  });
+
   it('blendet Links auf das Repository aus, solange VITE_REPO_URL fehlt', () => {
     renderApp('/');
     expect(screen.queryByRole('link', { name: /Dokumentation/ })).not.toBeInTheDocument();

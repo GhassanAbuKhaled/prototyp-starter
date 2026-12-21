@@ -15,7 +15,7 @@ import { repoUrl } from '../env.ts';
 import { CI_PRUEFUNGEN } from '../lib/ci.ts';
 import { repoLinks } from '../lib/repo-links.ts';
 import { useApi } from '../lib/session.ts';
-import { neuesProjektBefehl, neuesProjektUrl } from '../lib/vorlage.ts';
+import { BEISPIEL_PROJEKT, neuesProjektBefehl, neuesProjektUrl } from '../lib/vorlage.ts';
 import { NotizenBeispiel } from '../notizen/notizen-beispiel.tsx';
 import { Button } from '../ui/button.tsx';
 import { Card } from '../ui/card.tsx';
@@ -288,6 +288,30 @@ export function StartSeite() {
 
         <NotizenBeispiel />
       </div>
+
+      <section
+        aria-labelledby="beispielprojekt"
+        className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-card border border-border bg-surface px-6 py-5"
+      >
+        <div className="flex flex-[1_1_480px] flex-col gap-1">
+          <h2 id="beispielprojekt" className="m-0 text-[17px] font-heading">
+            Aus dieser Vorlage gebaut: {BEISPIEL_PROJEKT.name}
+          </h2>
+          <p className="m-0 text-sm leading-normal text-muted-2">{BEISPIEL_PROJEKT.beschreibung}</p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <Button asChild>
+            <a href={BEISPIEL_PROJEKT.demo} target="_blank" rel="noreferrer">
+              Live-Demo ansehen <span className="sr-only">(öffnet in einem neuen Tab)</span>
+            </a>
+          </Button>
+          <Button asChild variant="secondary">
+            <a href={BEISPIEL_PROJEKT.code} target="_blank" rel="noreferrer">
+              Code auf GitHub <span className="sr-only">(öffnet in einem neuen Tab)</span>
+            </a>
+          </Button>
+        </div>
+      </section>
 
       <section
         aria-labelledby="produktion"
