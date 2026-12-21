@@ -128,6 +128,7 @@ describe('Startseite (Demo-Modus)', () => {
       expect(link).toHaveAttribute('rel', 'noreferrer');
     }
     expect(demo).toHaveAccessibleName('Live-Demo ansehen (öffnet in einem neuen Tab)');
+    expect(code).toHaveAccessibleName('Code auf GitHub (öffnet in einem neuen Tab)');
   });
 
   it('blendet Links auf das Repository aus, solange VITE_REPO_URL fehlt', () => {
