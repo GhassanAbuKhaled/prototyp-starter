@@ -103,7 +103,7 @@ const SCHRITTE: readonly ReactNode[] = [
       Neues Repo aus der Vorlage anlegen: GitHub öffnet das Formular{' '}
       <strong>„Use this template“</strong>, Sie tragen nur den Namen ein.
     </span>
-    <Button asChild>
+    <Button asChild className="py-2 text-center">
       <a href={neuesProjektUrl()} target="_blank" rel="noreferrer">
         Neues Projekt aus dieser Vorlage{' '}
         <span className="sr-only">(öffnet GitHub in einem neuen Tab)</span>
