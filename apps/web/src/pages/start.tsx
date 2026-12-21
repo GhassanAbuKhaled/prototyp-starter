@@ -15,7 +15,9 @@ import { repoUrl } from '../env.ts';
 import { CI_PRUEFUNGEN } from '../lib/ci.ts';
 import { repoLinks } from '../lib/repo-links.ts';
 import { useApi } from '../lib/session.ts';
+import { neuesProjektBefehl, neuesProjektUrl } from '../lib/vorlage.ts';
 import { NotizenBeispiel } from '../notizen/notizen-beispiel.tsx';
+import { Button } from '../ui/button.tsx';
 import { Card } from '../ui/card.tsx';
 import { Code } from '../ui/code.tsx';
 import { Terminal, type TerminalZeile } from '../ui/terminal.tsx';
@@ -96,9 +98,21 @@ function springeZu(event: MouseEvent<HTMLAnchorElement>, ziel: string) {
 }
 
 const SCHRITTE: readonly ReactNode[] = [
-  <>
-    Auf GitHub <strong>„Use this template“</strong> klicken und das neue Repo benennen.
-  </>,
+  <span className="flex flex-col items-start gap-2">
+    <span>
+      Neues Repo aus der Vorlage anlegen: GitHub öffnet das Formular{' '}
+      <strong>„Use this template“</strong>, Sie tragen nur den Namen ein.
+    </span>
+    <Button asChild>
+      <a href={neuesProjektUrl()} target="_blank" rel="noreferrer">
+        Neues Projekt aus dieser Vorlage{' '}
+        <span className="sr-only">(öffnet GitHub in einem neuen Tab)</span>
+      </a>
+    </Button>
+    <span className="text-sm text-muted-2">
+      Oder im Terminal: <Code>{neuesProjektBefehl()}</Code>
+    </span>
+  </span>,
   <>
     <Code>npm run setup</Code> startet alles lokal, auch die Datenbank.
   </>,

@@ -12,7 +12,7 @@ Die Demo (`npm run dev:demo`) braucht nur Node.
 
 ## In 10 Minuten zum eigenen Prototyp
 
-1. Auf GitHub **„Use this template“** klicken und das neue Repo benennen; klonen und `npm install`.
+1. Neues Repo aus der Vorlage anlegen: [**„Use this template“**](https://github.com/GhassanAbuKhaled/prototyp-starter/generate) öffnet das Formular von GitHub, Sie tragen nur den Namen ein (im Terminal: `gh repo create mein-projekt --private --template GhassanAbuKhaled/prototyp-starter --clone`). Danach klonen und `npm install`.
 2. `npm run setup` startet alles lokal, auch die Datenbank.
 3. Vertrag zuerst: den neuen Pfad in `packages/contract/openapi.yaml` eintragen, dann `npm run contract:generate`.
 4. Route in `apps/api/src/routes/`, Oberfläche in `apps/web/src`, Tests dazu. Mit KI-Werkzeugen wie Claude Code bauen; die Regeln stehen in `AGENTS.md`.

@@ -95,6 +95,24 @@ describe('Startseite (Demo-Modus)', () => {
     expect(requests.filter((r) => r.method === 'POST')).toHaveLength(0);
   });
 
+  it('Schritt 1 öffnet das Formular „Use this template“ der Vorlage, auch ohne VITE_REPO_URL', () => {
+    renderApp('/');
+    const schritte = screen.getByRole('region', { name: 'In 10 Minuten zum eigenen Prototyp' });
+    const knopf = within(schritte).getByRole('link', { name: /Neues Projekt aus dieser Vorlage/ });
+    expect(knopf).toHaveAttribute(
+      'href',
+      'https://github.com/GhassanAbuKhaled/prototyp-starter/generate',
+    );
+    expect(knopf).toHaveAttribute('target', '_blank');
+    expect(knopf).toHaveAttribute('rel', 'noreferrer');
+    expect(knopf).toHaveAccessibleName(
+      'Neues Projekt aus dieser Vorlage (öffnet GitHub in einem neuen Tab)',
+    );
+    expect(within(schritte).getAllByRole('listitem')[0]).toHaveTextContent(
+      'gh repo create mein-projekt --private --template GhassanAbuKhaled/prototyp-starter --clone',
+    );
+  });
+
   it('blendet Links auf das Repository aus, solange VITE_REPO_URL fehlt', () => {
     renderApp('/');
     expect(screen.queryByRole('link', { name: /Dokumentation/ })).not.toBeInTheDocument();
